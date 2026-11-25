@@ -31,12 +31,15 @@ Perfect for:
 
 ## Installation & Setup
 
-1. **Download the tool**  
-   Clone the repo or download just the password-checker folder:
-git clone https://github.com/cec406/Cyber/GrizzlySE/SecurityTools/password_checker.git
-cd grizzly-tools/password-checker
-text2. **Add a common passwords list** (required for leak detection)  
-Download one of these free, high-quality lists and save it as `common_passwords.txt` in the same folder as the script:
+1. **Download the tool**
+
+   ```sh
+   git clone https://github.com/cec406/Cyber.git
+   cd Cyber/GrizzlySE/SecurityTools/password_checker
+   ```
+
+2. **Check the local common-password list** (required for list comparisons)  
+A `common_passwords.txt` file is included. You can also obtain a different list and save it under that name after reviewing its terms:
 - **Recommended (top 1 million)**:  
   https://github.com/danielmiessler/SecLists/raw/master/Passwords/Common-Credentials/10-million-password-list-top-1000000.txt  
 - Smaller/fast option (top 10k):  
@@ -44,16 +47,13 @@ Download one of these free, high-quality lists and save it as `common_passwords.
 
 The tool will automatically look for `common_passwords.txt` (or a few fallback names) in the same folder.
 
-3. **Run the tool**  
-Open Command Prompt (Windows) or Terminal, navigate to the folder, and run:
-python grizzly_password_checker_gui.py
-text**Easy Windows one-click option**:  
-Create a file called `run.bat` in the same folder with this content:
-@echo off
-cd /d "%~dp0"
-python grizzly_password_checker_gui.py
-pause
-text Then double-click `run.bat` anytime.
+3. **Run the tool**
+
+   ```sh
+   python grizzly_password_checker_gui.py
+   ```
+
+The command-line version is [`grizzly_password_checker.py`](grizzly_password_checker.py); run it from this folder so it can find the local list.
 
 ## How to Use
 1. Type or paste a test password (characters hidden for privacy)  

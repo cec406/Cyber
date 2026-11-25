@@ -14,6 +14,8 @@ You **must** have **explicit written permission** from the system owner before s
 Unauthorized use violates U.S. federal law (CFAA) and can result in severe penalties.  
 Use **only** in controlled lab environments, CTF challenges, or approved client pentest engagements.
 
+**Implementation limitation:** The scripts pass command strings containing supplied arguments to a shell (`shell=True`). Do not pass untrusted input; review and harden the subprocess handling before any broader use. Credential testing can lock accounts or disrupt a service.
+
 ## Features
 - Targeted Nmap service/version detection for Tomcat  
 - Hydra brute-force on /manager/html endpoint  
@@ -35,9 +37,11 @@ Use **only** in controlled lab environments, CTF challenges, or approved client 
 ## Installation & Setup
 
 1. **Clone or download**
-git clone https://github.com/cec406/Cyber/GrizzlySE/SecurityTools/Apache_Breaker.git
 
-cd Apache_Breaker
+   ```sh
+   git clone https://github.com/cec406/Cyber.git
+   cd Cyber/GrizzlySE/SecurityTools/Apache_Breaker
+   ```
 
 **Prepare wordlists** (place in same folder or use full paths)  
 - Username list: `users.txt`  
@@ -60,7 +64,7 @@ Windows one-click option:
 Create run.bat in the folder:
 text@echo off
 cd /d "%~dp0"
-python apache_tomcat_breaker.py %*
+python apache_breaker.py %*
 pause
 Double-click or run: run.bat 192.168.1.0/24 -C combos.txt
 Important Notes

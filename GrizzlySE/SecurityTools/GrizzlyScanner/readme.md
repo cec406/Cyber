@@ -5,7 +5,7 @@ Built by **Grizzly System Engineering** – Montana-based IT solutions from East
 
 
 
-Grizzly Security Scan is a simple, ethical, command-line tool for performing quick, non-intrusive security audits on your own networks or devices. It uses Nmap to identify open ports, detect services/versions, run safe vulnerability scripts, and provide clear risk flags + recommendations.
+Grizzly Security Scan is a command-line tool that uses Nmap to identify open ports, detect service versions, run vulnerability-category scripts, and provide risk flags and recommendations. **These scans can be intrusive or disrupt services**; review the selected Nmap scripts and obtain explicit authorization before scanning.
 
 Perfect for:
 - Home users checking their router/Wi-Fi security
@@ -17,7 +17,7 @@ Perfect for:
 ## Features
 
 - Scans single IPs, ranges (e.g., 192.168.1.0/24), or hostnames
-- Detects open ports, service versions, and runs safe NSE vuln scripts
+- Detects open ports and service versions and runs Nmap's NSE `vuln` category; these scripts are not necessarily non-intrusive.
 - Simple risk scoring (Low/Medium/High) with explanations
 - Colored console output (when colorama is installed)
 - Generates timestamped text reports
@@ -30,42 +30,28 @@ Perfect for:
 - Nmap[](https://nmap.org/download.html) – must be installed and in your PATH
 - Python packages: `python-nmap`, `colorama` (optional but recommended)
 
-## Installation
+## Installation and usage
 
-1. **Install Nmap**  
-   - Windows: Download the installer from https://nmap.org/download.html  
-     → Include Npcap and check "Add to PATH" during setup  
-   - Linux/macOS: `sudo apt install nmap` or `brew install nmap`
+Install [Nmap](https://nmap.org/download.html) and ensure it is on your PATH. Clone the repository and install the Python dependencies:
 
-2. **Install Python dependencies**  
-   Open Command Prompt (Windows) or Terminal (macOS/Linux) and run:pip install python-nmap coloramatext3. **Get the tool**  
-Option 1: Clone the repo (if you have Git installed)git clone https://github.com/cec406/Cyber/GrizzlySE/SecurityTools/GrizzlyScanner/grizzly-security-scan.git
-cd grizzly-security-scantext
-Option 2: Download `grizzly_scan.py` directly from this repository and save it to any folder.
+```sh
+git clone https://github.com/cec406/Cyber.git
+cd Cyber/GrizzlySE/SecurityTools/GrizzlyScanner
+python -m pip install python-nmap colorama
+```
 
-## Usage
+The `python-nmap` package must be installed before launch; `colorama` is optional. After agreeing on the scope and impact of a scan, run the CLI with an explicitly authorized target:
 
-Open Command Prompt (Windows: search "cmd" in Start menu) or Terminal, navigate to the folder containing the script, and run:python grizzly_scan.py <target>textOn Windows, right-click Command Prompt → "Run as administrator" for the most complete scan results.
+```sh
+python grizzly_scan.py <authorized-target>
+```
 
-Examples:python grizzly_scan.py 192.168.1.1              # Single device
-python grizzly_scan.py 192.168.30.0/24          # Your local subnet
-python grizzly_scan.py myrouter.local           # Hostnametext- The tool checks dependencies first and gives instructions if anything is missing.
-- A report is automatically saved as `gss_report_<target>_<date>_<time>.txt`
+The tool writes a timestamped text report in the current directory. The GUI implementation is in [`grizzly_security_scan_gui.py`](grizzly_security_scan_gui.py).
 
-## Example Output=== Grizzly Security Scan (GSS) ===
-Lightweight Cybersecurity Audit Tool - Grizzly System Engineering
-WARNING: Only scan networks/IPs you OWN or have WRITTEN PERMISSION for![✔] Dependencies OK. Starting scan...[*] Starting scan on 192.168.30.56 at 2026-02-19 09:12:00...
-Host: 192.168.30.56 (Unknown)
-Status: up
-Port 22/tcp: ssh OpenSSH 8.9 | Risk: High - Potential exposure
-ssh-hostkey: ...
-Port 80/tcp: http Apache httpd 2.4.52 | Risk: Medium - Check web vulnsRecommendations:
-Close unnecessary ports (especially RDP 3389, SMB 445 if not needed).
-...
-Report saved: gss_report_192.168.30.56_20260219_091200.txttext## Legal & Ethical Use
+## Legal & Ethical Use
 
 - **Do not** scan networks without explicit written permission.
-- This tool performs only safe, non-destructive checks.
+- Vulnerability scripts and service detection can affect targets. Assess their impact and agree on scope before use.
 - For full penetration testing, vulnerability remediation, or enterprise-grade hardening, contact Grizzly System Engineering.
 
 ## About Grizzly System Engineering
