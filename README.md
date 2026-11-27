@@ -2,6 +2,8 @@
 
 A collection of Python security utilities and a Windows batch-file demonstration. The folders below contain the source and project-specific documentation; they are presented for code review and authorized security education.
 
+For recruiter-facing examples, see the [defensive tools catalog](https://grizzlyse.com/projects/#python), the [first-hour incident guide](https://grizzlyse.com/incident.html), and the [engineering portfolio](https://grizzlyse.com/portfolio/).
+
 ## Project navigation
 
 | Project | What to review | Technologies |
