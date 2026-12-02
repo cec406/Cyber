@@ -28,8 +28,8 @@ Use **only** in controlled lab environments, CTF challenges, or approved client 
 
 ## Requirements
 - **Python 3.8+**  
-- **Nmap** installed and in PATH[](https://nmap.org/download.html)  
-- **Hydra** installed and in PATH[](https://github.com/vanhauser-thc/thc-hydra)  
+- [Nmap](https://nmap.org/download.html) installed and in PATH
+- [Hydra](https://github.com/vanhauser-thc/thc-hydra) installed and in PATH
   - Kali Linux: pre-installed  
   - Windows: via WSL, Cygwin, or pre-built binaries  
 - Wordlists (e.g., rockyou.txt, SecLists, custom combos)
@@ -60,20 +60,9 @@ python apache_breaker.py 192.168.56.101 -C combos.txt
 
 # Force HTTPS protocol
 python apache_breaker.py 10.10.10.10 -C combos.txt -p https
-Windows one-click option:
-Create run.bat in the folder:
-text@echo off
-cd /d "%~dp0"
-python apache_breaker.py %*
-pause
-Double-click or run: run.bat 192.168.1.0/24 -C combos.txt
-Important Notes
-
-Run as administrator/root — Nmap and Hydra require elevated privileges for full scans.
-Performance — Small wordlists = fast tests; large lists (full rockyou) = longer runtime.
-Limitations — Assumes default /manager/html exposure; modern Tomcat often has protections (locking, IP restrictions).
-Output — Console only (redirect to file if needed: > report.txt)
 ```
+
+Use example addresses only as placeholders for targets in an explicitly authorized scope. Larger wordlists take longer and increase the chance of disruption or account lockout. The scripts assume the default `/manager/html` path; access restrictions may prevent discovery or testing. Output goes to the console and may contain credentials.
 
 ## Offline tests
 

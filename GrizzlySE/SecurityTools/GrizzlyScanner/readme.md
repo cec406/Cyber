@@ -27,7 +27,7 @@ Perfect for:
 ## Requirements
 
 - Python 3.8+
-- Nmap[](https://nmap.org/download.html) – must be installed and in your PATH
+- [Nmap](https://nmap.org/download.html) – must be installed and in your PATH
 - Python packages: `python-nmap`, `colorama` (optional but recommended)
 
 ## Installation and usage
