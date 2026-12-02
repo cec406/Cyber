@@ -14,7 +14,7 @@ You **must** have **explicit written permission** from the system owner before s
 Unauthorized use violates U.S. federal law (CFAA) and can result in severe penalties.  
 Use **only** in controlled lab environments, CTF challenges, or approved client pentest engagements.
 
-**Implementation limitation:** The scripts pass command strings containing supplied arguments to a shell (`shell=True`). Do not pass untrusted input; review and harden the subprocess handling before any broader use. Credential testing can lock accounts or disrupt a service.
+**Safety and limitations:** The scripts pass argument lists to Nmap and Hydra without explicitly invoking a shell. The subnet script accepts an IPv4 address or CIDR subnet; the single-IP script accepts one IPv4 address. Credential testing can lock accounts or disrupt a service. Output may include discovered credentials; handle logs as sensitive data. Use trusted Nmap and Hydra executables from your PATH. On Windows, do not substitute batch files for these executables: the operating system may invoke them through a shell.
 
 ## Features
 - Targeted Nmap service/version detection for Tomcat  
@@ -74,6 +74,10 @@ Performance — Small wordlists = fast tests; large lists (full rockyou) = longe
 Limitations — Assumes default /manager/html exposure; modern Tomcat often has protections (locking, IP restrictions).
 Output — Console only (redirect to file if needed: > report.txt)
 ```
+
+## Offline tests
+
+Run `python -m unittest -v test_apache_breaker` from this directory. The tests mock Nmap and Hydra calls and do not perform network scans or credential testing. They check target validation, argument handling, output parsing, and selected error paths; they do not verify integration with installed tools.
 
 ## About Grizzly System Engineering
 

@@ -18,7 +18,7 @@ For recruiter-facing examples, see the [defensive tools catalog](https://grizzly
 - Scan or test credentials only on systems you own or have explicit written permission to assess. Scanning and credential testing can affect services; agree on the scope before use.
 - Use only fictional test passwords with the password checker. A basic score or absence from a local list does not establish that a password is safe.
 - Do not run the batch demonstration or open its archives on production systems. Use an isolated, authorized environment if execution is ever necessary.
-- The Tomcat scripts use `shell=True` with supplied arguments. Treat input as trusted and review the subprocess handling before any broader use.
+- The Tomcat scripts pass argument lists to Nmap and Hydra without explicitly invoking a shell and validate IPv4 targets. Use trusted executables, not Windows batch wrappers; credential testing may lock accounts and output can contain sensitive credentials.
 - Project documentation describes dependencies and usage; setup and behavior have not been verified here. Check individual project documentation for its stated licensing terms before reuse.
 
 ## More work
